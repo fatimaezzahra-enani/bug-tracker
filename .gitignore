@@ -1,0 +1,12 @@
+# Front-end (Angular / Node)
+node_modules/
+dist/
+.angular/
+
+# Back-end (Spring Boot / Maven)
+target/
+
+# Éditeurs et fichiers temporaires
+.vscode/
+.idea/
+*.log

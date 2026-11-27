@@ -1,0 +1,220 @@
+<div class="tracker-wrapper" [class.dark-mode]="darkMode()">
+  <header class="header">
+    <div class="header-left">
+      <h1>🐞 Bug Tracker</h1>
+    </div>
+    <div class="header-right">
+      <button class="theme-toggle-btn" (click)="toggleDarkMode()">
+        {{ darkMode() ? '☀️ Mode Clair' : '🌙 Mode Sombre' }}
+      </button>
+      <span class="badge">{{ tickets().length }} ticket(s)</span>
+    </div>
+  </header>
+
+  @if (errorMessage) {
+    <div class="alert-error">
+      <span>⚠️ {{ errorMessage }}</span>
+      <button (click)="errorMessage = ''" class="close-alert">&times;</button>
+    </div>
+  }
+
+  <!-- Notification Toast Flottante -->
+  @if (toast(); as t) {
+    <div class="toast-notification" [ngClass]="t.type">
+      <span>{{ t.type === 'success' ? '✅' : '⚠️' }} {{ t.message }}</span>
+    </div>
+  }
+
+  <!-- Dashboard KPIs -->
+  <section class="dashboard-grid">
+    <div class="kpi-card total">
+      <span class="kpi-label">Total Tickets</span>
+      <span class="kpi-value">{{ statusFilter().total }}</span>
+    </div>
+
+    <div class="kpi-card open">
+      <span class="kpi-label">Ouverts (Open)</span>
+      <span class="kpi-value">{{ statusFilter().open }}</span>
+    </div>
+
+    <div class="kpi-card progress">
+      <span class="kpi-label">En cours</span>
+      <span class="kpi-value">{{ statusFilter().inProgress }}</span>
+    </div>
+
+    <div class="kpi-card resolved">
+      <span class="kpi-label">Taux de résolution</span>
+      <span class="kpi-value">{{ statusFilter().resolutionRate }}%</span>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" [style.width.%]="statusFilter().resolutionRate"></div>
+      </div>
+    </div>
+
+    <div class="kpi-card urgent">
+      <span class="kpi-label">🔥 Priorité Haute (actifs)</span>
+      <span class="kpi-value">{{ statusFilter().highPriority }}</span>
+    </div>
+  </section>
+
+  <!-- Formulaire d'ajout en carte -->
+  <section class="card form-card">
+    <h2>{{ editingTicketId !== null ? 'Modifier le ticket #' + editingTicketId : 'Signaler un nouveau bug' }}</h2>
+    <form (ngSubmit)="onSubmit()" class="ticket-form">
+      <div class="form-group">
+        <input 
+          type="text" 
+          name="title" 
+          [(ngModel)]="newTicket.title" 
+          placeholder="Titre du bug (ex: Erreur 500 au login)" />
+      </div>
+
+      <div class="form-group">
+        <textarea 
+          name="description" 
+          [(ngModel)]="newTicket.description" 
+          placeholder="Description détaillée..." 
+          rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="assignee">Assigner à :</label>
+        <select id="assignee" [(ngModel)]="newTicket.assignee" name="assignee" class="form-control">
+        <option value="">Non assigné</option>
+        @for (dev of developers(); track dev) {
+            <option [value]="dev">{{ dev }}</option>
+        }
+        </select>
+        </div>
+      <div class="form-row">
+        <select name="status" [(ngModel)]="newTicket.status">
+          <option value="OPEN">OPEN</option>
+          <option value="IN_PROGRESS">IN PROGRESS</option>
+          <option value="RESOLVED">RESOLVED</option>
+        </select>
+        
+        <!-- Sélecteur de priorité -->
+        <select [(ngModel)]="newTicket.priority" name="priority" class="form-control">
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+        
+        
+        <button type="submit" class="btn btn-primary">
+          {{ editingTicketId !== null ? 'Enregistrer les modifications' : '+ Ajouter le ticket' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <div class="filter-bar">
+     @if (hasActiveFilters()) {
+    <button type="button" class="reset-filter-btn" (click)="resetFilters()">
+        ✕ Réinitialiser
+    </button>
+}
+    <div style="flex: 1; min-width: 250px;">
+      <input 
+        type="text" 
+        [ngModel]="searchTerm()" 
+        (ngModelChange)="searchTerm.set($event)" 
+        name="searchTerm" 
+        placeholder="Rechercher un bug..." 
+        class="form-control search-input" />
+    </div>
+    <select
+        [ngModel]="assigneeFilter()"
+        (ngModelChange)="assigneeFilter.set($event)"
+        class="filter-select"
+        [class.active]="assigneeFilter() !== 'ALL'"
+        >
+        <option value="ALL">Tous les assignés</option>
+        <option value="UNASSIGNED">Non assigné</option>
+        @for (dev of developers(); track dev) {
+            <option [value]="dev">{{ dev }}</option>
+        }
+    </select>
+    <div class="status-filters" style="margin-bottom: 0;">
+      <button class="filter-btn" [class.active]="selectedFilter() === 'ALL'" (click)="setFilter('ALL')">Tous ({{ tickets().length }})</button>
+      <button class="filter-btn" [class.active]="selectedFilter() === 'OPEN'" (click)="setFilter('OPEN')">Open</button>
+      <button class="filter-btn" [class.active]="selectedFilter() === 'IN_PROGRESS'" (click)="setFilter('IN_PROGRESS')">In Progress</button>
+      <button class="filter-btn" [class.active]="selectedFilter() === 'RESOLVED'" (click)="setFilter('RESOLVED')">Resolved</button>
+    </div>
+
+  </div>
+
+  <!-- Tableau des tickets -->
+  <section class="card table-card">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th (click)="setSort('assignee')" style="cursor: pointer;">
+            Assigné @if(sortField() === 'assignee') { <span>{{ sortDirection() === 'asc' ? '▲' : '▼' }}</span> }
+          </th>
+          <th (click)="setSort('id')" style="cursor: pointer;">
+            # @if(sortField() === 'id') { <span>{{ sortDirection() === 'asc' ? '▲' : '▼' }}</span> }
+          </th>
+          <th (click)="setSort('title')" style="cursor: pointer;">
+            Titre @if(sortField() === 'title') { <span>{{ sortDirection() === 'asc' ? '▲' : '▼' }}</span> }
+          </th>
+          <th>Description</th>
+          <th (click)="setSort('status')" style="cursor: pointer;">
+            Statut @if(sortField() === 'status') { <span>{{ sortDirection() === 'asc' ? '▲' : '▼' }}</span> }
+          </th>
+          <th (click)="setSort('priority')" style="cursor: pointer;">
+            PRIORITÉ @if(sortField() === 'priority') { <span>{{ sortDirection() === 'asc' ? '▲' : '▼' }}</span> }
+          </th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ticket of filteredTickets(); track ticket.id) {
+          <tr>
+            <td>
+            <span class="assignee-badge">
+                👤 {{ ticket.assignee || 'Non assigné' }}
+            </span>
+            </td>
+            <td class="id-col">#{{ ticket.id }}</td>
+            <td class="title-col">{{ ticket.title }}</td>
+            <td class="desc-col">{{ ticket.description }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="ticket.status.toLowerCase()">
+                {{ ticket.status }}
+              </span>
+            </td>
+            <td>
+              <span class="priority-badge" [ngClass]="(ticket.priority || 'medium').toLowerCase()">
+                {{ ticket.priority || 'MEDIUM' }}
+              </span>
+            </td>
+            <td class="text-right action-buttons">
+              <button (click)="startEdit(ticket)" class="btn btn-secondary">Modifier</button>
+              <button (click)="promptDelete(ticket.id)" class="btn btn-danger">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty-state">
+              Aucun bug signalé pour le moment. Tout roule ! 🎉
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  @if (ticketToDeleteId !== null) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>Confirmer la suppression</h3>
+        <p>Êtes-vous sûr de vouloir supprimer ce ticket ? Cette action est définitive.</p>
+        <div class="modal-actions">
+          <button (click)="cancelDelete()" class="btn btn-secondary">Annuler</button>
+          <button (click)="executeDelete()" class="btn btn-danger">Oui, supprimer</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
