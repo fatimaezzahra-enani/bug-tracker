@@ -1,0 +1,38 @@
+<div class="auth-container">
+    <h2>🐞 Bug Tracker</h2>
+  <p class="auth-subtitle">Connecte-toi pour gérer tes tickets</p>
+  <h2>{{ isRegisterMode() ? 'Créer un compte' : 'Connexion' }}</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    @if (isRegisterMode()) {
+      <div class="form-field">
+        <label for="name">Nom</label>
+        <input id="name" type="text" name="name" [(ngModel)]="name" required />
+      </div>
+    }
+
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" [(ngModel)]="email" required />
+    </div>
+
+    <div class="form-field">
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" name="password" [(ngModel)]="password" required />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error-msg">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Chargement...' : (isRegisterMode() ? "S'inscrire" : 'Se connecter') }}
+    </button>
+  </form>
+
+  <p class="toggle-box">
+    <button type="button" class="link-btn" (click)="toggleMode()">
+      {{ isRegisterMode() ? 'Déjà un compte ? Se connecter' : 'Pas de compte ? Créer un compte' }}
+    </button>
+  </p>
+</div>

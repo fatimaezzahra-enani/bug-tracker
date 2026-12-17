@@ -3,11 +3,17 @@
     <div class="header-left">
       <h1>🐞 Bug Tracker</h1>
     </div>
-    <div class="header-right">
+    <div class="header-actions">
+      @if (authService.currentUser(); as user) {
+    <span class="user-badge">{{ user.name || user.email }}</span>
+  }
       <button class="theme-toggle-btn" (click)="toggleDarkMode()">
-        {{ darkMode() ? '☀️ Mode Clair' : '🌙 Mode Sombre' }}
+{{ themeService.isDarkMode() ? '☀️ Mode Clair' : '🌙 Mode Sombre' }}
       </button>
       <span class="badge">{{ tickets().length }} ticket(s)</span>
+      <button type="button" class="logout-btn" (click)="logout()">
+        Déconnexion
+      </button>
     </div>
   </header>
 

@@ -1,8 +1,10 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TicketService } from '../../services/ticket';
 import { Ticket } from '../../models/ticket.model';
+import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-ticket-list',
@@ -31,6 +33,9 @@ export class TicketListComponent implements OnInit {
   'David',
   'Rayan'
 ]);
+
+protected readonly authService = inject(AuthService);
+protected readonly themeService = inject(ThemeService);
 
   constructor(private ticketService: TicketService) { }
 
@@ -227,8 +232,7 @@ setSort(field: string): void {
 }
 
 toggleDarkMode() {
-  this.darkMode.update(isDark => !isDark);
-}
+this.themeService.toggleTheme();}
 
 hasActiveFilters = computed(() =>
   this.selectedFilter() !== 'ALL' ||
@@ -240,6 +244,10 @@ resetFilters(): void {
   this.selectedFilter.set('ALL');
   this.assigneeFilter.set('ALL');
   this.searchTerm.set('');
+}
+
+logout(): void {
+  this.authService.logout();
 }
 
 }

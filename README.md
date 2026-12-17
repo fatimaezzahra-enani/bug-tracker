@@ -1,17 +1,26 @@
-# Bug Tracker — Application Full-Stack
+# Bug Tracker
 
-Application web full-stack de suivi de tickets et de gestion d'anomalies.
+Application web de suivi de tickets et d'anomalies, rÃ©alisÃ©e avec Spring Boot et Angular.
 
-## Structure du projet
-- `bugtracker-frontend/` : interface Angular (Signals, TypeScript)
-- `bugtracker-backend/` : API REST avec Spring Boot, Spring Data JPA et MySQL
+## Structure
 
-## Fonctionnalités en place
-- Tableau de bord avec indicateurs (total, ouverts, en cours, résolus, priorités hautes, taux de résolution)
-- Création, modification et suppression de tickets (CRUD) avec statut, priorité et assignation
-- Recherche textuelle, filtres (statut, assigné) et tri dynamique
-- Mode sombre
+- `bugtracker-backend/` : API REST (Spring Boot 3, Spring Security + JWT, Spring Data JPA, MySQL)
+- `bugtracker-frontend/` : interface Angular (TypeScript, Signals)
 
-## Améliorations prévues
-- Authentification et contrôle d'accès (Spring Security)
-- Tests unitaires et d'intégration
+## FonctionnalitÃ©s
+
+- Authentification par JWT (inscription, connexion, dÃ©connexion) et protection des routes
+- Affichage de l'utilisateur connectÃ© dans l'en-tÃªte
+- Tableau de bord avec les compteurs (total, ouverts, en cours, rÃ©solus, prioritÃ©s hautes, taux de rÃ©solution)
+- CrÃ©ation, modification et suppression de tickets (statut, prioritÃ©, assignation) avec confirmation avant suppression
+- Recherche, filtres par statut et assignÃ©, et tri
+- Mode sombre sauvegardÃ© dans le navigateur (`localStorage`), partagÃ© entre le tableau de bord et la page de connexion
+
+## Lancer le projet en local
+
+### Backend
+Configurer la base MySQL dans `bugtracker-backend/src/main/resources/application.properties`, puis lancer :
+
+```bash
+cd bugtracker-backend
+./mvnw spring-boot:run

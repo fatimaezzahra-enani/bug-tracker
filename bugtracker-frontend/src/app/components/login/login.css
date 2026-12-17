@@ -1,0 +1,200 @@
+/* Fond de la page */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:host-context(.dark-mode) {
+  background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+}
+
+/* Carte de connexion */
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 32px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:host-context(.dark-mode) .auth-container,
+.dark-mode .auth-container {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+/* Titre */
+.auth-container h2 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+:host-context(.dark-mode) .auth-container h2,
+.dark-mode .auth-container h2 {
+  color: #f8fafc;
+}
+
+/* Sous-titre optionnel si tu en ajoutes un (<p class="auth-subtitle">) */
+.auth-subtitle {
+  margin: 0 0 24px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #64748b;
+}
+
+:host-context(.dark-mode) .auth-subtitle,
+.dark-mode .auth-subtitle {
+  color: #94a3b8;
+}
+
+/* Champs du formulaire */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+:host-context(.dark-mode) .form-field label,
+.dark-mode .form-field label {
+  color: #cbd5e1;
+}
+
+.form-field input {
+  padding: 11px 14px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-field input::placeholder {
+  color: #94a3b8;
+}
+
+.form-field input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+:host-context(.dark-mode) .form-field input,
+.dark-mode .form-field input {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+:host-context(.dark-mode) .form-field input:focus,
+.dark-mode .form-field input:focus {
+  background-color: #0f172a;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Message d'erreur */
+.error-msg {
+  margin: 8px 0 18px;
+  padding: 10px 14px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #dc2626;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+:host-context(.dark-mode) .error-msg,
+.dark-mode .error-msg {
+  background-color: rgba(220, 38, 38, 0.15);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+/* Bouton principal */
+button[type="submit"] {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.38);
+}
+
+button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Lien de bascule Connexion / Inscription */
+.toggle-box {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+:host-context(.dark-mode) .toggle-box,
+.dark-mode .toggle-box {
+  color: #94a3b8;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 2px 4px;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+  color: #1d4ed8;
+}
+
+:host-context(.dark-mode) .link-btn,
+.dark-mode .link-btn {
+  color: #60a5fa;
+}
