@@ -31,6 +31,8 @@ public class TicketService {
 
     // Supprimer un ticket
     public void deleteTicket(Long id) {
+    	Ticket ticket = ticketRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ticket introuvable : " + id));
         ticketRepository.deleteById(id);
     }
     
