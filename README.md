@@ -1,7 +1,16 @@
 # Bug Tracker
 
 Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot et Angular.
+## Aperçu de l'application
 
+### Tableau de bord (Mode Clair)
+![Tableau de bord Mode Clair](dashboard-light.png)
+
+### Tableau de bord (Mode Sombre)
+![Tableau de bord Mode Sombre](dashboard-dark.png)
+
+### Authentification (JWT)
+![Page de connexion](login.png)
 ## Structure
 
 - `bugtracker-backend/` : API REST (Java 17, Spring Boot 3, Spring Security + JWT, Spring Data JPA, MySQL, JUnit 5 / Mockito)
