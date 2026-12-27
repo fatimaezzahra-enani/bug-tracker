@@ -63,7 +63,7 @@
   </section>
 
   <!-- Formulaire d'ajout en carte -->
-  <section class="card form-card">
+  <section #formSection class="card form-card">
     <h2>{{ editingTicketId !== null ? 'Modifier le ticket #' + editingTicketId : 'Signaler un nouveau bug' }}</h2>
     <form (ngSubmit)="onSubmit()" class="ticket-form">
       <div class="form-group">
@@ -174,7 +174,7 @@
       </thead>
       <tbody>
         @for (ticket of filteredTickets(); track ticket.id) {
-          <tr>
+          <tr [attr.id]="'ticket-' + ticket.id">
             <td>
             <span class="assignee-badge">
                 👤 {{ ticket.assignee || 'Non assigné' }}

@@ -39,6 +39,7 @@
 
 .form-card {
   padding: 24px;
+  scroll-margin-top: 24px;
 }
 
 .form-card h2 {
@@ -617,7 +618,6 @@ select {
   white-space: nowrap;
 }
 
-/* ================= MODE SOMBRE (body.dark-mode) ================= */
 
 :host-context(body.dark-mode) .tracker-wrapper {
   background-color: #0f172a;
@@ -743,4 +743,17 @@ select {
 
 :host-context(body.dark-mode) .reset-filter-btn:hover {
   background-color: rgba(239, 68, 68, 0.25);
+}
+
+tr.highlighted-row td {
+  animation: rowFlash 1.5s ease-out;
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(99, 102, 241, 0.35);
+  }
+  100% {
+    background-color: transparent;
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed, inject } from '@angular/core';
+import { Component, OnInit, signal, computed, inject, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TicketService } from '../../services/ticket';
@@ -36,6 +36,7 @@ export class TicketListComponent implements OnInit {
 
 protected readonly authService = inject(AuthService);
 protected readonly themeService = inject(ThemeService);
+@ViewChild('formSection') formSection?: ElementRef<HTMLElement>;
 
   constructor(private ticketService: TicketService) { }
 
@@ -70,6 +71,17 @@ protected readonly themeService = inject(ThemeService);
           this.showToast('Ticket enregistré avec succès !');        
 
           this.cancelEdit(); 
+        requestAnimationFrame(() => {
+      const row = document.getElementById(`ticket-${updatedTicket.id}`);
+      row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (row) {
+        row.classList.remove('highlighted-row');
+        void row.offsetWidth; 
+        row.classList.add('highlighted-row');
+        setTimeout(() => row.classList.remove('highlighted-row'), 1600);
+      }
+    });
         },
         error: (err) => {
         this.showToast('Erreur lors de la mise à jour du ticket.', 'error');  
@@ -121,6 +133,12 @@ protected readonly themeService = inject(ThemeService);
     if (ticket.id === undefined) return;
     this.editingTicketId = ticket.id;
     this.newTicket = { ...ticket }; 
+    this.formSection?.nativeElement.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+  this.formSection?.nativeElement.querySelector('input')?.focus()
   }
 
   cancelEdit(): void {

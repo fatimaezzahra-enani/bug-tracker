@@ -1,6 +1,7 @@
 # Bug Tracker
 
 Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot et Angular.
+
 ## Aperçu de l'application
 
 ### Tableau de bord (Mode Clair)
@@ -11,10 +12,13 @@ Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot 
 
 ### Authentification (JWT)
 ![Page de connexion](login.png)
+
 ## Structure
 
 - `bugtracker-backend/` : API REST (Java 17, Spring Boot 3, Spring Security + JWT, Spring Data JPA, MySQL, JUnit 5 / Mockito)
-- `bugtracker-frontend/` : interface Angular 21 (TypeScript, Signals)
+- `bugtracker-frontend/` : interface Angular 21 (TypeScript, Signals) + Dockerfile / Nginx pour le déploiement
+- `docker-compose.yml` : orchestration complète (MySQL 8.0, backend Spring Boot, frontend Angular/Nginx)
+- `.env.example` : modèle de variables d'environnement pour MySQL
 
 ## Fonctionnalités
 
@@ -25,28 +29,36 @@ Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot 
 - Recherche, filtres par statut et assigné, et tri
 - Mode sombre sauvegardé dans le navigateur (`localStorage`), partagé entre le tableau de bord et la page de connexion
 
-## Lancer avec Docker (Backend + MySQL)
+## Lancer avec Docker (Stack complète)
 
-Le backend Spring Boot et MySQL 8.0 sont conteneurisés (sans avoir besoin d'installer Java, MySQL ou un IDE en local) :
+Toute la stack (MySQL 8.0, API Spring Boot et interface Angular servie par Nginx) est orchestrée depuis la racine du dépôt :
 
 ```bash
-cd bugtracker-backend
+git clone https://github.com/fatimaezzahra-enani/bug-tracker.git
+cd bug-tracker
+```
+
+Optionnel : copier `.env.example` vers `.env` pour personnaliser les identifiants MySQL (sinon des valeurs par défaut sont utilisées).
+
+```bash
 docker compose up -d --build
 ```
 
-- **Vérifier l'état des conteneurs :** `docker compose ps`
+- **Frontend (Angular / Nginx) :** `http://localhost`
 - **API Backend :** `http://localhost:8080`
-- **MySQL :** port hôte `3307` (port interne `3306`, volume persistant)
+- **MySQL :** port hôte `3307` (port interne `3306`, volume persistant `mysql_data`)
+- **Vérifier l'état des conteneurs :** `docker compose ps`
+- **Logs backend :** `docker compose logs -f backend`
 - **Arrêter les conteneurs :** `docker compose down`
 
-> Note : le frontend Angular n'est pas encore inclus dans `docker-compose.yml` ; il se lance en local ci-dessous.
+> Note : le `Dockerfile` backend copie `bugtracker-backend/target/*.jar`. Si tu modifies le code Java, recompile d'abord le JAR (`cd bugtracker-backend && ./mvnw clean package -DskipTests && cd ..`) puis relance `docker compose up -d --build backend`.
 
 ## Tester l'API
 
 1. S'authentifier via `POST http://localhost:8080/api/auth/login` pour récupérer un token JWT.
 2. Appeler les routes protégées (ex. `GET http://localhost:8080/api/tickets`) en ajoutant le header `Authorization: Bearer <token>`.
 
-## Lancer le projet en local
+## Lancer le projet en local (hors Docker)
 
 ### Backend
 Configurer la base MySQL dans `bugtracker-backend/src/main/resources/application.properties`, puis lancer :
