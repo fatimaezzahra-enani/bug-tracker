@@ -51,7 +51,8 @@ docker compose up -d --build
 - **Logs backend :** `docker compose logs -f backend`
 - **Arrêter les conteneurs :** `docker compose down`
 
-> Note : le `Dockerfile` backend copie `bugtracker-backend/target/*.jar`. Si tu modifies le code Java, recompile d'abord le JAR (`cd bugtracker-backend && ./mvnw clean package -DskipTests && cd ..`) puis relance `docker compose up -d --build backend`.
+> **Note :** Le `Dockerfile` backend copie `bugtracker-backend/target/*.jar`. En cas de modification du code Java, recompiler d'abord le JAR (`cd bugtracker-backend && ./mvnw clean package -DskipTests && cd ..`) puis relancer `docker compose up -d --build backend`.
+
 
 ## Tester l'API
 
