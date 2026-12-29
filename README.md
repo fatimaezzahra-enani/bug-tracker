@@ -15,6 +15,17 @@ Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot 
 ### Authentification (JWT)
 ![Page de connexion](login.png)
 
+
+## Documentation API (Swagger / OpenAPI)
+Une fois le backend démarré, l'interface interactive est disponible sur :
+- **Swagger UI** : `http://localhost:8080/swagger-ui/index.html`
+- **Spécification OpenAPI (JSON)** : `http://localhost:8080/v3/api-docs`
+
+Pour tester les endpoints protégés :
+1. Appelle `POST /api/auth/login` (ou `/api/auth/register`) et copie le jeton JWT retourné.
+2. Clique sur **Authorize** en haut de la page et colle uniquement le jeton JWT (sans écrire `Bearer ` devant).
+3. Exécute les routes (ex. `GET /api/tickets`).
+
 ## Structure
 
 - `bugtracker-backend/` : API REST (Java 17, Spring Boot 3, Spring Security + JWT, Spring Data JPA, MySQL, H2 en mémoire pour les tests, JUnit 5 / Mockito)
