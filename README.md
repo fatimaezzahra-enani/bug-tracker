@@ -17,6 +17,8 @@ Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot 
 
 
 ## Documentation API (Swagger / OpenAPI)
+![Documentation API Swagger UI](swagger-ui.png)
+
 Une fois le backend démarré, l'interface interactive est disponible sur :
 - **Swagger UI** : `http://localhost:8080/swagger-ui/index.html`
 - **Spécification OpenAPI (JSON)** : `http://localhost:8080/v3/api-docs`
