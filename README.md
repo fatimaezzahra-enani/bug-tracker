@@ -1,5 +1,7 @@
 # Bug Tracker
 
+[![CI](https://github.com/fatimaezzahra-enani/bug-tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fatimaezzahra-enani/bug-tracker/actions/workflows/ci.yml)
+
 Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot et Angular.
 
 ## Aperçu de l'application
@@ -15,8 +17,9 @@ Application web de suivi de tickets et d'anomalies, réalisée avec Spring Boot 
 
 ## Structure
 
-- `bugtracker-backend/` : API REST (Java 17, Spring Boot 3, Spring Security + JWT, Spring Data JPA, MySQL, JUnit 5 / Mockito)
+- `bugtracker-backend/` : API REST (Java 17, Spring Boot 3, Spring Security + JWT, Spring Data JPA, MySQL, H2 en mémoire pour les tests, JUnit 5 / Mockito)
 - `bugtracker-frontend/` : interface Angular 21 (TypeScript, Signals) + Dockerfile / Nginx pour le déploiement
+- `.github/workflows/ci.yml` : pipeline CI GitHub Actions (tests backend + build frontend)
 - `docker-compose.yml` : orchestration complète (MySQL 8.0, backend Spring Boot, frontend Angular/Nginx)
 - `.env.example` : modèle de variables d'environnement pour MySQL
 
@@ -69,8 +72,8 @@ cd bugtracker-backend
 ./mvnw spring-boot:run
 ```
 
-### Tests unitaires (Backend)
-Pour exécuter les tests unitaires (services et sécurité JWT) avec JUnit 5 et Mockito :
+### Tests unitaires et démarrage (Backend)
+Les tests utilisent une configuration isolée dans `bugtracker-backend/src/test/resources/application.properties` avec **H2 en mémoire** (sans dépendre d'un serveur MySQL externe) et vérifient la sécurité JWT, les services et le chargement du contexte Spring. **MySQL** reste utilisé pour l'exécution réelle et Docker, tandis que **H2** est limité au scope `test` afin de garder la CI rapide et isolée :
 
 ```bash
 cd bugtracker-backend
